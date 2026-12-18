@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #f5f7fa;
+  --surface: #ffffff;
+  --subtle: #eef1f5;
+  --ink: #1b2430;
+  --muted: #5b6675;
+  --line: #e0e5ec;
+  --accent: #2b5797;
+  --accent-hover: #234a82;
+  --accent-soft: #e8eef8;
+  --on-accent: #ffffff;
+  --danger: #b3261e;
+  --danger-soft: #fdecea;
+  --scrollbar: #cdd4de;
+  --scrollbar-hover: #a9b3c1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #0f141b;
+    --surface: #161d27;
+    --subtle: #1d2633;
+    --ink: #e6eaf0;
+    --muted: #96a1af;
+    --line: #283342;
+    --accent: #7fa6dd;
+    --accent-hover: #9ab9e6;
+    --accent-soft: #1c2b42;
+    --on-accent: #0f141b;
+    --danger: #f2a39c;
+    --danger-soft: #3a1f1d;
+    --scrollbar: #2f3b4c;
+    --scrollbar-hover: #46546a;
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-ui);
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+/* Thin, theme-colored scrollbars instead of the browser default */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) transparent;
+}
+*:hover {
+  scrollbar-color: var(--scrollbar-hover) transparent;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-ui), system-ui, sans-serif;
+}
+
+/* A cited source gets a tint when reached from its [n] marker */
+.source-item {
+  scroll-margin-top: 1rem;
+  transition: background-color 0.3s;
+}
+.source-item:target {
+  background-color: var(--accent-soft);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
